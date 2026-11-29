@@ -51,7 +51,6 @@ namespace DevilBot
         public static async Task Sender(Message message, UpdateType type)
         {
             long chatId = message.Chat.Id;
-
             if(UpdateHandler.SendUsers && (chatId == 6124324134) || chatId == 2103359553))
             {
                 if (message.Text == null || message.Text ==  "/start" || message.Text == "/admin" || message.Text.StartsWith("@"))
