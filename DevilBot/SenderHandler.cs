@@ -53,7 +53,12 @@ namespace DevilBot
             long chatId = message.Chat.Id;
             if(UpdateHandler.SendUsers && (chatId == 6124324134) || chatId == 2103359553)
             {
-                if (message.Text is null) return;
+                if (message.Text == null || message.Text ==  "/start" || message.Text == "/admin" || message.Text.StartsWith("@"))
+		{ 
+		   UpdateHandler.SendUsers = false;
+		   return;
+		}
+
                 var info = await BotClient.SendMessage(message.Chat.Id, "درحال ارسال پیام");
                 foreach (UserSession users in sessions.Values)
                 {
